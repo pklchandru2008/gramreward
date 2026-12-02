@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Balance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><h1>Check Balance</h1><a href="/">← Home</a></header>
+  <main class="form-box">
+    <form id="balanceForm">
+      <label>Ration Card Number
+        <input type="text" id="card" placeholder="e.g. RC-1001" required>
+      </label>
+      <button type="submit">Check</button>
+    </form>
+    <div id="balanceResult" class="result"></div>
+  </main>
+  <script>
+    document.getElementById("balanceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const card = document.getElementById("card").value.trim();
+      const res = await fetch(`/api/balance/${encodeURIComponent(card)}`);
+      const data = await res.json();
+      const out = document.getElementById("balanceResult");
+      if (!res.ok) { out.textContent = data.error; return; }
+      let html = `<h3>${data.name}</h3><p>Points: ₹${data.points.toFixed(2)}</p>
+                  <table><tr><th>Category</th><th>Grams</th><th>Reward</th><th>Status</th><th>Date</th></tr>`;
+      data.history.forEach(h => {
+        html += `<tr><td>${h.category}</td><td>${h.grams}</td><td>₹${h.reward}</td>
+                 <td>${h.status}</td><td>${h.created_at}</td></tr>`;
+      });
+      out.innerHTML = html + "</table>";
+    });
+  </script>
+</body>
+</html>

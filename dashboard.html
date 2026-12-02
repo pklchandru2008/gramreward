@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panchayat Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><h1>Panchayat Dashboard</h1><a href="/">← Home</a></header>
+  <main>
+    <div class="stats">
+      <div class="stat"><span id="deposits">0</span><p>Accepted deposits</p></div>
+      <div class="stat"><span id="grams">0</span><p>Total grams</p></div>
+      <div class="stat"><span id="rewards">0</span><p>Rewards paid (₹)</p></div>
+    </div>
+    <h2>By Category</h2>
+    <table id="catTable"><tr><th>Category</th><th>Grams</th></tr></table>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

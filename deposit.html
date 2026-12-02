@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deposit Waste</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><h1>Deposit Waste</h1><a href="/">← Home</a></header>
+  <main class="form-box">
+    <form id="depositForm">
+      <label>Ration Card Number
+        <input type="text" id="card" placeholder="e.g. RC-1001" required>
+      </label>
+      <label>Category
+        <select id="category">
+          <option value="plastic">Plastic</option>
+          <option value="paper">Paper</option>
+          <option value="metal">Metal</option>
+          <option value="glass">Glass</option>
+        </select>
+      </label>
+      <label>Weight (grams)
+        <input type="number" id="grams" min="1" step="1" required>
+      </label>
+      <button type="submit">Submit Deposit</button>
+    </form>
+    <div id="result" class="result"></div>
+  </main>
+  <script src="{{ url_for('static', filename='js/deposit.js') }}"></script>
+</body>
+</html>
